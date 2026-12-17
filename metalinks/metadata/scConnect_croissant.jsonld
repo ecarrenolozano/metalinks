@@ -5,6 +5,7 @@
     "sc": "https://schema.org/",
     "cr": "http://mlcommons.org/croissant/",
     "rai": "http://mlcommons.org/croissant/RAI/",
+    "prov": "http://www.w3.org/ns/prov#",
     "dct": "http://purl.org/dc/terms/",
     "citeAs": "cr:citeAs",
     "column": "cr:column",
@@ -54,376 +55,35 @@
   "componentType": "adapter",
   "dct:conformsTo": "https://bioschemas.org/profiles/ComputationalTool/1.0-RELEASE/",
   "@id": "scconnect-biocypher-adapter",
-  "name": "scConnect BioCypher Adapter",
-  "description": "BioCypher adapter for metabolite and inorganic ligand–target interactions distributed with scConnect. Combines ligand annotations with interaction records, maps PubChem compound identifiers to HMDB accessions, and emits metabolite-to-protein association edges with interaction modes and supporting PubMed references.",
+  "name": "scConnect BioCypher adapter",
+  "description": "BioCypher adapter integrating scConnect ligand-target interactions into MetaLinks. Selects Metabolite and Inorganic ligands, maps PubChem IDs to HMDB accessions, and emits edges to UniProt proteins with interaction modes and PubMed references.\n\n    License:\n    - MetaLinks software: GPL-3.0 per LICENSE; pyproject.toml declares MIT.\n    - scConnect software: MIT.\n    - GtoPdb database: ODbL 1.0; contents: CC BY-SA 4.0.\n    - HMDB data and metadata: CC BY-NC 4.0.",
   "version": "0.1.0",
-  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
   "codeRepository": "https://github.com/biocypher/metalinks",
   "creator": [
     {
       "@type": "Person",
-      "name": "Elias Farr",
-      "affiliation": "University Hospital Heidelberg",
-      "url": "https://github.com/EliasFarr",
-      "identifier": "https://orcid.org/0000-0002-4441-6513"
+      "name": "Elias farr"
     }
   ],
   "keywords": [
-    "BioCypher",
-    "scConnect",
-    "ligand",
-    "metabolite",
-    "protein",
-    "pharmacology",
-    "HMDB",
-    "UniProt"
+    "metalinks"
   ],
   "hasPart": [
     {
       "@type": "sc:Dataset",
-      "name": "scConnect ligands",
-      "description": "Ligand annotations from the IUPHAR/BPS Guide to PHARMACOLOGY, distributed as the cleaned 2020-5 table in scConnect. Contains 10,659 records with ligand names, chemical categories, database identifiers and molecular structures. The adapter uses entries classified as Metabolite or Inorganic with a PubChem compound identifier. The publication date records the distributed table’s public commit date.",
+      "name": "scConnect interactions (MetaLinks modified copy)",
+      "description": "Modified copy of scConnect’s cleaned GtoPdb 2020-5 interaction table: 20,289 records and 39 columns covering ligand-target identifiers, actions, affinity annotations and references. Splitting target UniProt accessions in 21 parent rows produces 42 rows; the other 20,247 rows match exactly. The historical procedure and author are unverified. The version combines the source release and MetaLinks commit prefix; the publication date records the first MetaLinks commit containing this copy.\n\nLicense:\n- GtoPdb database: ODbL 1.0; contents: CC BY-SA 4.0, documented in the GtoPdb 2020 paper.\n- scConnect software: MIT.\n- MetaLinks software: GPL-3.0 per LICENSE; pyproject.toml declares MIT.\n- Software licenses do not replace data licenses.",
       "conformsTo": "http://mlcommons.org/croissant/1.0",
-      "citeAs": "Armstrong, J. F., et al. (2020). The IUPHAR/BPS Guide to PHARMACOLOGY in 2020: extending immunopharmacology content and introducing the IUPHAR/MMV Guide to MALARIA PHARMACOLOGY. Nucleic Acids Research, 48(D1), D1006–D1021. https://doi.org/10.1093/nar/gkz951\n\nJakobsson, J. E. T., Spjuth, O., & Lagerström, M. C. (2021). scConnect: a method for exploratory analysis of cell–cell communication based on single-cell RNA-sequencing data. Bioinformatics, 37(20), 3501–3508. https://doi.org/10.1093/bioinformatics/btab245",
-      "creator": [
-        {
-          "@type": "sc:Organization",
-          "name": "IUPHAR/BPS Guide to PHARMACOLOGY",
-          "url": "https://www.guidetopharmacology.org/"
-        }
-      ],
-      "datePublished": "2021-01-25T00:00:00Z",
-      "license": "CC-BY-4.0",
-      "url": "https://github.com/JonETJakobsson/scConnect/tree/master/scConnect/data/GTP_tables_clean/2020-5",
-      "version": "2020-5",
-      "distribution": [
-        {
-          "@type": "cr:FileObject",
-          "@id": "scconnect-ligands-1/file_0",
-          "name": "ligands.csv",
-          "contentSize": "3872279",
-          "contentUrl": "https://raw.githubusercontent.com/JonETJakobsson/scConnect/546053d7a8a18762b90f4a5e4ca2a76be7a2b459/scConnect/data/GTP_tables_clean/2020-5/ligands.csv",
-          "encodingFormat": "text/csv",
-          "sha256": "ab3eb6902d78a9af1b513ba6b52242119c455614c138bfc9202ddf6d24089adc"
-        }
-      ],
-      "recordSet": [
-        {
-          "@type": "cr:RecordSet",
-          "@id": "scconnect-ligands-1/ligands",
-          "name": "scconnect-ligands",
-          "description": "Records from ligands.csv",
-          "field": [
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/Ligand_id",
-              "name": "Ligand id",
-              "description": "Identifier assigned to the ligand by the IUPHAR/BPS Guide to PHARMACOLOGY.",
-              "dataType": "cr:Int64",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "Ligand id"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/Name",
-              "name": "Name",
-              "description": "Ligand name recorded in the Guide to PHARMACOLOGY table.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "Name"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/Species",
-              "name": "Species",
-              "description": "Species annotation recorded for the ligand; multiple species may be comma-separated.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "Species"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/Type",
-              "name": "Type",
-              "description": "Ligand category, such as Synthetic organic, Peptide, Metabolite, Natural product, Antibody or Inorganic.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "Type"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/Approved",
-              "name": "Approved",
-              "description": "Source flag marking approved-drug status; populated values are “yes” in this snapshot.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "Approved"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/Withdrawn",
-              "name": "Withdrawn",
-              "description": "Source flag marking withdrawn-drug status; populated values are “yes” in this snapshot.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "Withdrawn"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/Labelled",
-              "name": "Labelled",
-              "description": "Source flag marking a labelled ligand; populated values are “yes” in this snapshot.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "Labelled"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/Radioactive",
-              "name": "Radioactive",
-              "description": "Source flag marking a radioactive ligand; populated values are “yes” in this snapshot.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "Radioactive"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/PubChem_SID",
-              "name": "PubChem SID",
-              "description": "Field for a PubChem Substance identifier; empty throughout this snapshot.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "PubChem SID"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/PubChem_CID",
-              "name": "PubChem CID",
-              "description": "PubChem Compound identifier recorded for the ligand.",
-              "dataType": "cr:Int64",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "PubChem CID"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/UniProt_id",
-              "name": "UniProt id",
-              "description": "UniProt accession or pipe-separated accessions recorded for the ligand.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "UniProt id"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/IUPAC_name",
-              "name": "IUPAC name",
-              "description": "Chemical name recorded in the source table’s IUPAC name field.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "IUPAC name"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/INN",
-              "name": "INN",
-              "description": "International Nonproprietary Name recorded for the ligand, where available.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "INN"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/Synonyms",
-              "name": "Synonyms",
-              "description": "Alternative ligand names and annotations recorded in the source table, separated by pipes where multiple values occur.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "Synonyms"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/SMILES",
-              "name": "SMILES",
-              "description": "Molecular structure represented as a SMILES string, where available.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "SMILES"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/InChIKey",
-              "name": "InChIKey",
-              "description": "InChIKey structure identifier recorded for the ligand, where available.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "InChIKey"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/InChI",
-              "name": "InChI",
-              "description": "International Chemical Identifier string recorded for the ligand, where available.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "InChI"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/GtoImmuPdb",
-              "name": "GtoImmuPdb",
-              "description": "Source flag indicating that the ligand is tagged in the Guide to IMMUNOPHARMACOLOGY.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "GtoImmuPdb"
-                }
-              }
-            },
-            {
-              "@type": "cr:Field",
-              "@id": "scconnect-ligands-1/ligands/GtoMPdb",
-              "name": "GtoMPdb",
-              "description": "Source flag indicating that the ligand is tagged in the Guide to MALARIA PHARMACOLOGY.",
-              "dataType": "sc:Text",
-              "source": {
-                "fileObject": {
-                  "@id": "scconnect-ligands-1/file_0"
-                },
-                "extract": {
-                  "column": "GtoMPdb"
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "@type": "sc:Dataset",
-      "name": "scConnect interactions",
-      "description": "Ligand–target interaction records derived from the Guide to PHARMACOLOGY tables distributed with scConnect. Contains 20,289 records covering multiple species, with target identifiers, interaction classifications and PubMed references. The adapter input differs from scConnect’s cleaned 2020-5 table in target UniProt mappings and row expansion. Version and publication date identify the input CSV’s Git revision and public commit date.",
-      "conformsTo": "http://mlcommons.org/croissant/1.0",
-      "citeAs": "Armstrong, J. F., et al. (2020). The IUPHAR/BPS Guide to PHARMACOLOGY in 2020: extending immunopharmacology content and introducing the IUPHAR/MMV Guide to MALARIA PHARMACOLOGY. Nucleic Acids Research, 48(D1), D1006–D1021. https://doi.org/10.1093/nar/gkz951\n\nJakobsson, J. E. T., Spjuth, O., & Lagerström, M. C. (2021). scConnect: a method for exploratory analysis of cell–cell communication based on single-cell RNA-sequencing data. Bioinformatics, 37(20), 3501–3508. https://doi.org/10.1093/bioinformatics/btab245",
-      "creator": [
-        {
-          "@type": "sc:Organization",
-          "name": "IUPHAR/BPS Guide to PHARMACOLOGY",
-          "url": "https://www.guidetopharmacology.org/"
-        }
-      ],
+      "citeAs": "@article{10.1093/bioinformatics/btab245,\r\n    author = {Jakobsson, Jon E T and Spjuth, Ola and Lagerström, Malin C},\r\n    title = {scConnect: a method for exploratory analysis of cell–cell communication based on single-cell RNA-sequencing data},\r\n    journal = {Bioinformatics},\r\n    volume = {37},\r\n    number = {20},\r\n    pages = {3501-3508},\r\n    year = {2021},\r\n    month = {10},\r\n    abstract = {Cell to cell communication is critical for all multicellular organisms, and single-cell sequencing facilitates the construction of full connectivity graphs between cell types in tissues. Such complex data structures demand novel analysis methods and tools for exploratory analysis.We propose a method to predict the putative ligand–receptor interactions between cell types from single-cell RNA-sequencing data. This is achieved by inferring and incorporating interactions in a multi-directional graph, thereby enabling contextual exploratory analysis. We demonstrate that our approach can detect common and specific interactions between cell types in mouse brain and human tumors, and that these interactions fit with expected outcomes. These interactions also include predictions made with molecular ligands integrating information from several types of genes necessary for ligand production and transport. Our implementation is general and can be appended to any transcriptome analysis pipeline to provide unbiased hypothesis generation regarding ligand to receptor interactions between cell populations or for network analysis in silico.scConnect is open source and available as a Python package at https://github.com/JonETJakobsson/scConnect. scConnect is directly compatible with Scanpy scRNA-sequencing pipelines.Supplementary data are available at Bioinformatics online.},\r\n    issn = {1367-4803},\r\n    doi = {10.1093/bioinformatics/btab245},\r\n    url = {https://doi.org/10.1093/bioinformatics/btab245},\r\n    eprint = {https://academic.oup.com/bioinformatics/article-pdf/37/20/3501/50338671/btab245.pdf},\r\n}",
       "datePublished": "2024-03-31T00:00:00Z",
-      "license": "CC-BY-4.0",
-      "url": "https://github.com/JonETJakobsson/scConnect/tree/master/scConnect/data/GTP_tables_clean/2020-5",
-      "version": "d8ec00164264348e89d9b249d03378cd625a5875",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://github.com/JonETJakobsson/scConnect",
+      "version": "2020-5-metalinks-d8ec00164264",
       "distribution": [
         {
           "@type": "cr:FileObject",
-          "@id": "scconnect-interactions-2/file_0",
+          "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0",
           "name": "interactions.csv",
           "contentSize": "3358423",
           "contentUrl": "https://raw.githubusercontent.com/biocypher/metalinks/d8ec00164264348e89d9b249d03378cd625a5875/data/scConnect/interactions.csv",
@@ -434,49 +94,55 @@
       "recordSet": [
         {
           "@type": "cr:RecordSet",
-          "@id": "scconnect-interactions-2/interactions",
-          "name": "scconnect-interactions-2/interactions",
+          "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions",
+          "name": "scconnect-interactions-(metalinks-modified-copy)-1/interactions",
           "description": "Records from interactions.csv",
           "field": [
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/interaction_id",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/interaction_id",
               "name": "interaction_id",
-              "description": "Row identifier assigned during scConnect table export; repeated where an interaction has been expanded into multiple rows.",
+              "description": "Interaction identifier inherited from scConnect. Repeated for rows split by target UniProt accession; not a unique row identifier.",
               "dataType": "cr:Int64",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "interaction_id"
                 }
-              }
+              },
+              "examples": [
+                "0"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target",
               "name": "target",
-              "description": "Target name recorded for the interaction.",
+              "description": "Name of the pharmacological target.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target"
                 }
-              }
+              },
+              "examples": [
+                "12S-LOX"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_id",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_id",
               "name": "target_id",
-              "description": "Source target identifier field; empty throughout this snapshot.",
+              "description": "Source target identifier. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_id"
@@ -485,58 +151,67 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_gene_symbol",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_gene_symbol",
               "name": "target_gene_symbol",
-              "description": "Gene symbol or pipe-separated gene symbols associated with the target.",
+              "description": "Gene symbol associated with the target.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_gene_symbol"
                 }
-              }
+              },
+              "examples": [
+                "ALOX12"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_uniprot",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_uniprot",
               "name": "target_uniprot",
-              "description": "UniProt accession or pipe-separated accessions associated with the target.",
+              "description": "UniProt accession or accessions associated with the target.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_uniprot"
                 }
-              }
+              },
+              "examples": [
+                "P18054"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_ensembl_gene_id",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_ensembl_gene_id",
               "name": "target_ensembl_gene_id",
-              "description": "Ensembl gene identifier or pipe-separated identifiers associated with the target.",
+              "description": "Ensembl gene identifier associated with the target.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_ensembl_gene_id"
                 }
-              }
+              },
+              "examples": [
+                "ENSG00000108839"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_ligand",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_ligand",
               "name": "target_ligand",
-              "description": "Name recorded when the interaction target is represented as a ligand in the source database.",
+              "description": "Ligand named in the target annotation, when supplied.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_ligand"
@@ -545,13 +220,13 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_ligand_id",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_ligand_id",
               "name": "target_ligand_id",
-              "description": "Source identifier field for a ligand acting as the target; empty throughout this snapshot.",
+              "description": "Identifier for the target-associated ligand. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_ligand_id"
@@ -560,13 +235,13 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_ligand_gene_symbol",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_ligand_gene_symbol",
               "name": "target_ligand_gene_symbol",
-              "description": "Gene symbol annotation for a ligand acting as the interaction target.",
+              "description": "Gene symbol associated with the target-associated ligand, when supplied.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_ligand_gene_symbol"
@@ -575,13 +250,13 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_ligand_ensembl_gene_id",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_ligand_ensembl_gene_id",
               "name": "target_ligand_ensembl_gene_id",
-              "description": "Ensembl gene identifier annotation for a ligand acting as the interaction target.",
+              "description": "Ensembl gene identifier for the target-associated ligand, when supplied.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_ligand_ensembl_gene_id"
@@ -590,13 +265,13 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_ligand_uniprot",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_ligand_uniprot",
               "name": "target_ligand_uniprot",
-              "description": "UniProt accession annotation for a ligand acting as the interaction target.",
+              "description": "UniProt accession for the target-associated ligand, when supplied.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_ligand_uniprot"
@@ -605,13 +280,13 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_ligand_pubchem_sid",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_ligand_pubchem_sid",
               "name": "target_ligand_pubchem_sid",
-              "description": "PubChem Substance identifier field for a ligand acting as the target; empty throughout this snapshot.",
+              "description": "PubChem Substance identifier for the target-associated ligand. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_ligand_pubchem_sid"
@@ -620,43 +295,49 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/target_species",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/target_species",
               "name": "target_species",
-              "description": "Species annotation associated with the interaction target.",
+              "description": "Species associated with the target.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "target_species"
                 }
-              }
+              },
+              "examples": [
+                "Human"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/ligand",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/ligand",
               "name": "ligand",
-              "description": "Ligand name used to match the ligand annotation table.",
+              "description": "Name of the interacting ligand.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "ligand"
                 }
-              }
+              },
+              "examples": [
+                "ML355"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/ligand_id",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/ligand_id",
               "name": "ligand_id",
-              "description": "Source ligand identifier field; empty throughout this snapshot.",
+              "description": "Source ligand identifier. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "ligand_id"
@@ -665,43 +346,49 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/ligand_gene_symbol",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/ligand_gene_symbol",
               "name": "ligand_gene_symbol",
-              "description": "Gene symbol annotation associated with the ligand.",
+              "description": "Gene symbol associated with the ligand, when supplied.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "ligand_gene_symbol"
                 }
-              }
+              },
+              "examples": [
+                "TNFSF9"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/ligand_species",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/ligand_species",
               "name": "ligand_species",
-              "description": "Species annotation associated with the ligand.",
+              "description": "Species associated with the ligand, when supplied.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "ligand_species"
                 }
-              }
+              },
+              "examples": [
+                "Human"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/ligand_pubchem_sid",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/ligand_pubchem_sid",
               "name": "ligand_pubchem_sid",
-              "description": "PubChem Substance identifier field for the ligand; empty throughout this snapshot.",
+              "description": "PubChem Substance identifier for the ligand. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "ligand_pubchem_sid"
@@ -710,148 +397,175 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/approved_drug",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/approved_drug",
               "name": "approved_drug",
-              "description": "Source approved-drug status flag, stored as t or f.",
+              "description": "Source flag for approved-drug status: t means true, f means false. Blank means unspecified.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "approved_drug"
                 }
-              }
+              },
+              "examples": [
+                "f"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/type",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/type",
               "name": "type",
-              "description": "Pharmacological interaction classification, such as Agonist, Antagonist or Inhibitor.",
+              "description": "Pharmacological interaction type, such as Inhibitor, Agonist or Antagonist.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "type"
                 }
-              }
+              },
+              "examples": [
+                "Inhibitor"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/action",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/action",
               "name": "action",
-              "description": "Action annotation recorded for the interaction, such as Inhibition or Positive.",
+              "description": "Reported action of the ligand on the target, such as Inhibition.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "action"
                 }
-              }
+              },
+              "examples": [
+                "Inhibition"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/action_comment",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/action_comment",
               "name": "action_comment",
-              "description": "Additional source text describing the interaction’s action or experimental context.",
+              "description": "Additional explanation or qualification of the reported action.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "action_comment"
                 }
-              }
+              },
+              "examples": [
+                "Positive (1-10μM): increased potency of 5-HT, decreased desensitization rate, reduced effect in the presence of Mg2+ or Ca2+.  Negative (30-300μM). "
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/selectivity",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/selectivity",
               "name": "selectivity",
-              "description": "Selectivity annotation recorded for the interaction.",
+              "description": "Reported selectivity classification of the interaction.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "selectivity"
                 }
-              }
+              },
+              "examples": [
+                "Selective"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/endogenous",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/endogenous",
               "name": "endogenous",
-              "description": "Source endogenous-status flag, stored as t or f.",
+              "description": "Source flag indicating whether the ligand is endogenous: t means true and f means false.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "endogenous"
                 }
-              }
+              },
+              "examples": [
+                "f"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/primary_target",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/primary_target",
               "name": "primary_target",
-              "description": "Source flag marking a primary-target interaction, stored as t or f.",
+              "description": "Source flag indicating whether this is a primary target: t means true, f means false. Blank means unspecified.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "primary_target"
                 }
-              }
+              },
+              "examples": [
+                "t"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/concentration_range",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/concentration_range",
               "name": "concentration_range",
-              "description": "Concentration range recorded as source text; units are not specified by this column alone.",
+              "description": "Reported concentration range. Interpret alongside the source measurement and units.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "concentration_range"
                 }
-              }
+              },
+              "examples": [
+                "1-300"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/affinity_units",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/affinity_units",
               "name": "affinity_units",
-              "description": "Affinity measurement label, such as pIC50, pKd or pKi.",
+              "description": "Unit or logarithmic measure used for the normalized affinity fields, such as pIC50.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "affinity_units"
                 }
-              }
+              },
+              "examples": [
+                "pIC50"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/affinity_high",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/affinity_high",
               "name": "affinity_high",
-              "description": "Source high-affinity value field; empty throughout this snapshot.",
+              "description": "Source high normalized affinity value. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "affinity_high"
@@ -860,13 +574,13 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/affinity_median",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/affinity_median",
               "name": "affinity_median",
-              "description": "Source median-affinity value field; empty throughout this snapshot.",
+              "description": "Source median normalized affinity value. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "affinity_median"
@@ -875,13 +589,13 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/affinity_low",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/affinity_low",
               "name": "affinity_low",
-              "description": "Source low-affinity value field; empty throughout this snapshot.",
+              "description": "Source low normalized affinity value. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "affinity_low"
@@ -890,28 +604,31 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/original_affinity_units",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/original_affinity_units",
               "name": "original_affinity_units",
-              "description": "Original affinity measurement label, such as IC50 or Kd.",
+              "description": "Units or measurement type reported for the original affinity observation, such as IC50.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "original_affinity_units"
                 }
-              }
+              },
+              "examples": [
+                "IC50"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/original_affinity_low_nm",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/original_affinity_low_nm",
               "name": "original_affinity_low_nm",
-              "description": "Original low-affinity value field labelled in nanomolar units; empty throughout this snapshot.",
+              "description": "Original low affinity value in nanomolar units. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "original_affinity_low_nm"
@@ -920,13 +637,13 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/original_affinity_median_nm",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/original_affinity_median_nm",
               "name": "original_affinity_median_nm",
-              "description": "Original median-affinity value field labelled in nanomolar units; empty throughout this snapshot.",
+              "description": "Original median affinity value in nanomolar units. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "original_affinity_median_nm"
@@ -935,13 +652,13 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/original_affinity_high_nm",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/original_affinity_high_nm",
               "name": "original_affinity_high_nm",
-              "description": "Original high-affinity value field labelled in nanomolar units; empty throughout this snapshot.",
+              "description": "Original high affinity value in nanomolar units. All values are blank in this copy.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "original_affinity_high_nm"
@@ -950,43 +667,49 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/original_affinity_relation",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/original_affinity_relation",
               "name": "original_affinity_relation",
-              "description": "Comparison operator recorded for the original affinity measurement, such as = or <.",
+              "description": "Comparison operator associated with the original affinity observation, such as =, < or >.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "original_affinity_relation"
                 }
-              }
+              },
+              "examples": [
+                "="
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/assay_description",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/assay_description",
               "name": "assay_description",
-              "description": "Source description of the assay used to characterize the interaction.",
+              "description": "Description of the assay or measurement method supporting the interaction.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "assay_description"
                 }
-              }
+              },
+              "examples": [
+                "Determined by surface plasmon resonance (SPR)"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/receptor_site",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/receptor_site",
               "name": "receptor_site",
-              "description": "Binding-site annotation recorded for the interaction.",
+              "description": "Reported receptor or binding site, when supplied.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "receptor_site"
@@ -995,64 +718,482 @@
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/ligand_context",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/ligand_context",
               "name": "ligand_context",
-              "description": "Context annotation recorded for the ligand, such as Extracellular or intracellular.",
+              "description": "Context associated with the ligand, such as Extracellular.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
                 },
                 "extract": {
                   "column": "ligand_context"
+                }
+              },
+              "examples": [
+                "Extracellular"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-interactions-(metalinks-modified-copy)-1/interactions/pubmed_id",
+              "name": "pubmed_id",
+              "description": "PubMed identifier or identifiers supporting the interaction. Multiple identifiers may be separated by pipes (|).",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "pubmed_id"
+                }
+              },
+              "examples": [
+                "24393039"
+              ]
+            }
+          ]
+        }
+      ],
+      "publisher": [
+        {
+          "@type": "sc:Person",
+          "name": "Elias Farr",
+          "affiliation": "Heidelberg University Hospital",
+          "identifier": "https://orcid.org/0000-0002-4441-6513",
+          "url": "https://github.com/EliasFarr"
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "https://raw.githubusercontent.com/JonETJakobsson/scConnect/546053d7a8a18762b90f4a5e4ca2a76be7a2b459/scConnect/data/GTP_tables_clean/2020-5/interactions.csv",
+        "creator": [
+          {
+            "@type": "sc:Person",
+            "name": "Jon E. T. Jakobsson",
+            "affiliation": "Department of Neuroscience, Uppsala University",
+            "identifier": "https://orcid.org/0000-0003-3845-5417",
+            "url": "https://github.com/JonETJakobsson"
+          }
+        ]
+      },
+      "prov:wasGeneratedBy": {
+        "@type": "prov:Activity",
+        "prov:label": "Split the pipe-separated target_uniprot values in 21 parent rows into 42 rows, each containing one accession. All other cell values, including interaction_id, are preserved in those rows. The remaining 20,247 rows match exactly. This operation reconstructs the observed content; the historical script, author and reason for the change are not documented."
+      }
+    },
+    {
+      "@type": "sc:Dataset",
+      "name": "scConnect ligands",
+      "description": "Unmodified copy of scConnect’s cleaned GtoPdb 2020-5 ligand table: 10,659 records describing names, classes, identifiers, structures and status flags. Compared with the bundled raw table, HTML markup is removed, entities are decoded and 10,581 PubChem SID values are blanked. The version combines the source release and MetaLinks commit prefix; the publication date records the first MetaLinks commit containing this copy.\n\nLicense:\n- GtoPdb database: ODbL 1.0; contents: CC BY-SA 4.0, documented in the GtoPdb 2020 paper.\n- scConnect software: MIT.\n- MetaLinks software: GPL-3.0 per LICENSE; pyproject.toml declares MIT.\n- Software licenses do not replace data licenses.",
+      "conformsTo": "http://mlcommons.org/croissant/1.0",
+      "citeAs": "@article{10.1093/bioinformatics/btab245,\r\n    author = {Jakobsson, Jon E T and Spjuth, Ola and Lagerström, Malin C},\r\n    title = {scConnect: a method for exploratory analysis of cell–cell communication based on single-cell RNA-sequencing data},\r\n    journal = {Bioinformatics},\r\n    volume = {37},\r\n    number = {20},\r\n    pages = {3501-3508},\r\n    year = {2021},\r\n    month = {10},\r\n    abstract = {Cell to cell communication is critical for all multicellular organisms, and single-cell sequencing facilitates the construction of full connectivity graphs between cell types in tissues. Such complex data structures demand novel analysis methods and tools for exploratory analysis.We propose a method to predict the putative ligand–receptor interactions between cell types from single-cell RNA-sequencing data. This is achieved by inferring and incorporating interactions in a multi-directional graph, thereby enabling contextual exploratory analysis. We demonstrate that our approach can detect common and specific interactions between cell types in mouse brain and human tumors, and that these interactions fit with expected outcomes. These interactions also include predictions made with molecular ligands integrating information from several types of genes necessary for ligand production and transport. Our implementation is general and can be appended to any transcriptome analysis pipeline to provide unbiased hypothesis generation regarding ligand to receptor interactions between cell populations or for network analysis in silico.scConnect is open source and available as a Python package at https://github.com/JonETJakobsson/scConnect. scConnect is directly compatible with Scanpy scRNA-sequencing pipelines.Supplementary data are available at Bioinformatics online.},\r\n    issn = {1367-4803},\r\n    doi = {10.1093/bioinformatics/btab245},\r\n    url = {https://doi.org/10.1093/bioinformatics/btab245},\r\n    eprint = {https://academic.oup.com/bioinformatics/article-pdf/37/20/3501/50338671/btab245.pdf},\r\n}",
+      "datePublished": "2024-03-31T00:00:00Z",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://github.com/JonETJakobsson/scConnect",
+      "version": "2020-5-metalinks-d8ec00164264",
+      "distribution": [
+        {
+          "@type": "cr:FileObject",
+          "@id": "scconnect-ligands-2/file_0",
+          "name": "ligands.csv",
+          "contentSize": "3872279",
+          "contentUrl": "https://raw.githubusercontent.com/biocypher/metalinks/d8ec00164264348e89d9b249d03378cd625a5875/data/scConnect/ligands.csv",
+          "encodingFormat": "text/csv",
+          "sha256": "ab3eb6902d78a9af1b513ba6b52242119c455614c138bfc9202ddf6d24089adc"
+        }
+      ],
+      "recordSet": [
+        {
+          "@type": "cr:RecordSet",
+          "@id": "scconnect-ligands-2/ligands",
+          "name": "scconnect-ligands-2/ligands",
+          "description": "Records from ligands.csv",
+          "field": [
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/Ligand_id",
+              "name": "Ligand id",
+              "description": "Guide to PHARMACOLOGY identifier for the ligand.",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "Ligand id"
+                }
+              },
+              "examples": [
+                "6069"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/Name",
+              "name": "Name",
+              "description": "Preferred ligand name in the source table.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "Name"
+                }
+              },
+              "examples": [
+                "10,10-difluoro TXA2"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/Species",
+              "name": "Species",
+              "description": "Species associated with the ligand, when specified.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "Species"
+                }
+              },
+              "examples": [
+                "Human"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/Type",
+              "name": "Type",
+              "description": "Ligand classification, such as Metabolite, Inorganic or Synthetic organic.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "Type"
+                }
+              },
+              "examples": [
+                "Synthetic organic"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/Approved",
+              "name": "Approved",
+              "description": "Source flag indicating approval. Values are “yes” or blank; blank does not establish a negative status.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "Approved"
+                }
+              },
+              "examples": [
+                "yes"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/Withdrawn",
+              "name": "Withdrawn",
+              "description": "Source flag indicating withdrawal. Values are “yes” or blank; blank does not establish a negative status.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "Withdrawn"
+                }
+              },
+              "examples": [
+                "yes"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/Labelled",
+              "name": "Labelled",
+              "description": "Source flag indicating a labelled ligand. Values are “yes” or blank; blank does not establish a negative status.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "Labelled"
+                }
+              },
+              "examples": [
+                "yes"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/Radioactive",
+              "name": "Radioactive",
+              "description": "Source flag indicating radioactivity. Values are “yes” or blank; blank does not establish a negative status.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "Radioactive"
+                }
+              },
+              "examples": [
+                "yes"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/PubChem_SID",
+              "name": "PubChem SID",
+              "description": "PubChem Substance identifier. All values are blank in this copy.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "PubChem SID"
                 }
               }
             },
             {
               "@type": "cr:Field",
-              "@id": "scconnect-interactions-2/interactions/pubmed_id",
-              "name": "pubmed_id",
-              "description": "Supporting PubMed identifiers, separated by pipes where multiple references occur.",
+              "@id": "scconnect-ligands-2/ligands/PubChem_CID",
+              "name": "PubChem CID",
+              "description": "PubChem Compound identifier. Preserve as text because this copy includes a nonnumeric value.",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "PubChem CID"
+                }
+              },
+              "examples": [
+                "73755171"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/UniProt_id",
+              "name": "UniProt id",
+              "description": "UniProt accession or pipe-separated accessions associated with a peptide or protein ligand.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "scconnect-interactions-2/file_0"
+                  "@id": "scconnect-ligands-2/file_0"
                 },
                 "extract": {
-                  "column": "pubmed_id"
+                  "column": "UniProt id"
                 }
-              }
+              },
+              "examples": [
+                "P41273"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/IUPAC_name",
+              "name": "IUPAC name",
+              "description": "Systematic chemical name of the ligand, when available.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "IUPAC name"
+                }
+              },
+              "examples": [
+                "(Z)-7-[(1S,3R,4R,5R)-7,7-difluoro-3-[(E,3S)-3-hydroxyoct-1-enyl]-6-oxabicyclo[3.1.1]heptan-4-yl]hept-5-enoic acid"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/INN",
+              "name": "INN",
+              "description": "International Nonproprietary Name of the ligand, when available.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "INN"
+                }
+              },
+              "examples": [
+                "cortodoxone"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/Synonyms",
+              "name": "Synonyms",
+              "description": "Alternative ligand names. Multiple names may be separated by pipes (|).",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "Synonyms"
+                }
+              },
+              "examples": [
+                "10-OBn-7α-F-GB|compound 17 [PMID: 12570381]"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/SMILES",
+              "name": "SMILES",
+              "description": "SMILES representation of the ligand’s molecular structure.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "SMILES"
+                }
+              },
+              "examples": [
+                "CCCCC[C@@H](/C=C/[C@H]1C[C@@H]2O[C@H]([C@@H]1C/C=C\\CCCC(=O)O)C2(F)F)O"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/InChIKey",
+              "name": "InChIKey",
+              "description": "Hashed International Chemical Identifier representing the molecular structure.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "InChIKey"
+                }
+              },
+              "examples": [
+                "CIYZUODQUHAGKZ-SCVXEUJASA-N"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/InChI",
+              "name": "InChI",
+              "description": "International Chemical Identifier representing the molecular structure.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "InChI"
+                }
+              },
+              "examples": [
+                "InChI=1S/C21H32F2O4/c1-2-3-6-9-16(24)13-12-15-14-18-21(22,23)20(27-18)17(15)10-7-4-5-8-11-19(25)26/h4,7,12-13,15-18,20,24H,2-3,5-6,8-11,14H2,1H3,(H,25,26)/b7-4-,13-12+/t15-,16-,17+,18-,20+/m0/s1"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/GtoImmuPdb",
+              "name": "GtoImmuPdb",
+              "description": "Source flag identifying ligands included in the Guide to IMMUNOPHARMACOLOGY. Values are “yes” or blank.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "GtoImmuPdb"
+                }
+              },
+              "examples": [
+                "yes"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "scconnect-ligands-2/ligands/GtoMPdb",
+              "name": "GtoMPdb",
+              "description": "Source flag identifying ligands included in the Guide to Malaria PHARMACOLOGY. Values are “yes” or blank.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "scconnect-ligands-2/file_0"
+                },
+                "extract": {
+                  "column": "GtoMPdb"
+                }
+              },
+              "examples": [
+                "yes"
+              ]
             }
           ]
         }
-      ]
-    },
-    {
-      "@type": "sc:Dataset",
-      "name": "HMDB mappings",
-      "description": "Lookup table associating HMDB accessions with PubChem, KEGG and ChEBI identifiers. Contains 217,920 records. The scConnect adapter uses PubChem compound identifiers to look up HMDB accessions. Version and publication date identify the file’s Git revision and public commit date. Elias Farr is credited for the repository contribution; the exact generation procedure and original database snapshot are undocumented.",
-      "conformsTo": "http://mlcommons.org/croissant/1.0",
-      "citeAs": "Elias Farr. (2023). HMDB mappings [Data set].",
-      "creator": [
+      ],
+      "publisher": [
         {
           "@type": "sc:Person",
           "name": "Elias Farr",
-          "affiliation": "University Hospital Heidelberg",
+          "affiliation": "Heidelberg University Hospital",
           "identifier": "https://orcid.org/0000-0002-4441-6513",
           "url": "https://github.com/EliasFarr"
         }
       ],
+      "prov:wasDerivedFrom": {
+        "@id": "https://raw.githubusercontent.com/JonETJakobsson/scConnect/546053d7a8a18762b90f4a5e4ca2a76be7a2b459/scConnect/data/GTP_tables_clean/2020-5/ligands.csv",
+        "creator": [
+          {
+            "@type": "sc:Person",
+            "name": "Jon E. T. Jakobsson",
+            "affiliation": "Department of Neuroscience, Uppsala University",
+            "identifier": "https://orcid.org/0000-0003-3845-5417",
+            "url": "https://github.com/JonETJakobsson"
+          }
+        ]
+      },
+      "prov:wasGeneratedBy": {
+        "@type": "prov:Activity",
+        "prov:label": "Unmodified copy"
+      }
+    },
+    {
+      "@type": "sc:Dataset",
+      "name": "HMDB mapping (MetaLinks local table)",
+      "description": "This CSV maps HMDB metabolite IDs to PubChem Compound, KEGG and ChEBI IDs. It comes from HMDB 5.0 All Metabolites XML. We compared all 217,920 rows with the downloaded XML: every ID matches, and the row order is unchanged. The CSV adds CHEBI: to ChEBI IDs. It keeps spaces found in 35 KEGG IDs in the XML. MetaLinks first added the CSV on 2023-03-22. Version 5.0-metalinks-37a0d2ddc585 is a tracking label combining HMDB 5.0 and that MetaLinks commit. The original export script is unknown.\n\nLicense:\n- HMDB data and metadata: CC BY-NC 4.0.\n- Commercial reuse requires HMDB permission and acknowledgment.",
+      "conformsTo": "http://mlcommons.org/croissant/1.0",
+      "citeAs": "Wishart DS, Guo A, Oler E, Wang F, Anjum A, Peters H, Dizon R, Sayeeda Z, Tian S, Lee BL, Berjanskii M, Mah R, Yamamoto M, Jovel J, Torres-Calzada C, Hiebert-Giesbrecht M, Lui VW, Varshavi D, Varshavi D, Allen D, Arndt D, Khetarpal N, Sivakumaran A, Harford K, Sanford S, Yee K, Cao X, Budinski Z, Liigand J, Zhang L, Zheng J, Mandal R, Karu N, Dambrova M, Schiöth HB, Greiner R, Gautam V. HMDB 5.0: the Human Metabolome Database for 2022. Nucleic Acids Res. 2022 Jan 7;50(D1):D622-D631. doi: 10.1093/nar/gkab1062. PMID: 34986597; PMCID: PMC8728138.",
       "datePublished": "2023-03-22T00:00:00Z",
-      "license": "No license",
-      "url": "https://github.com/biocypher/metalinks/tree/main/data/mapping_tables",
-      "version": "37a0d2ddc585d01357b41f56b6a58558f7b2dff8",
+      "license": "CC-BY-NC-4.0",
+      "url": "https://hmdb.ca/downloads",
+      "version": "5.0-metalinks-37a0d2ddc585",
       "distribution": [
         {
           "@type": "cr:FileObject",
-          "@id": "hmdb-mappings-3/file_0",
+          "@id": "hmdb-mapping-(metalinks-local-table)-3/file_0",
           "name": "hmdb_mapping.csv",
           "contentSize": "4320521",
-          "contentUrl": "https://raw.githubusercontent.com/biocypher/metalinks/db08397e72c822b6629ce1accbbd0f556256d012/data/mapping_tables/hmdb_mapping.csv",
+          "contentUrl": "https://raw.githubusercontent.com/biocypher/metalinks/37a0d2ddc585d01357b41f56b6a58558f7b2dff8/data/mapping_tables/hmdb_mapping.csv",
           "encodingFormat": "text/csv",
           "sha256": "c16756234fcbc24a8effe20296142502634839e1fa94208caeb791fd86ae0e83"
         }
@@ -1060,73 +1201,108 @@
       "recordSet": [
         {
           "@type": "cr:RecordSet",
-          "@id": "hmdb-mappings-3/hmdb_mapping",
-          "name": "hmdb-mappings-3/hmdb_mapping",
+          "@id": "hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping",
+          "name": "hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping",
           "description": "Records from hmdb_mapping.csv",
           "field": [
             {
               "@type": "cr:Field",
-              "@id": "hmdb-mappings-3/hmdb_mapping/pubchem_id",
+              "@id": "hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping/pubchem_id",
               "name": "pubchem_id",
-              "description": "PubChem compound identifier used to look up an HMDB accession.",
+              "description": "PubChem Compound identifier associated with the HMDB metabolite, when available.",
               "dataType": "cr:Int64",
               "source": {
                 "fileObject": {
-                  "@id": "hmdb-mappings-3/file_0"
+                  "@id": "hmdb-mapping-(metalinks-local-table)-3/file_0"
                 },
                 "extract": {
                   "column": "pubchem_id"
                 }
-              }
+              },
+              "examples": [
+                "92105"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "hmdb-mappings-3/hmdb_mapping/accession",
+              "@id": "hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping/accession",
               "name": "accession",
-              "description": "HMDB accession recorded for the metabolite and used as the graph’s source identifier.",
+              "description": "HMDB metabolite accession; unique across all 217,920 records.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "hmdb-mappings-3/file_0"
+                  "@id": "hmdb-mapping-(metalinks-local-table)-3/file_0"
                 },
                 "extract": {
                   "column": "accession"
                 }
-              }
+              },
+              "examples": [
+                "HMDB0000001"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "hmdb-mappings-3/hmdb_mapping/kegg_id",
+              "@id": "hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping/kegg_id",
               "name": "kegg_id",
-              "description": "KEGG identifier recorded in the source mapping table.",
+              "description": "KEGG Compound identifier associated with the metabolite, when available. Some values contain source whitespace.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "hmdb-mappings-3/file_0"
+                  "@id": "hmdb-mapping-(metalinks-local-table)-3/file_0"
                 },
                 "extract": {
                   "column": "kegg_id"
                 }
-              }
+              },
+              "examples": [
+                "C01152"
+              ]
             },
             {
               "@type": "cr:Field",
-              "@id": "hmdb-mappings-3/hmdb_mapping/chebi_id",
+              "@id": "hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping/chebi_id",
               "name": "chebi_id",
-              "description": "ChEBI identifier recorded in the source mapping table, including the CHEBI prefix where supplied.",
+              "description": "ChEBI identifier associated with the metabolite, when available, including the CHEBI: prefix.",
               "dataType": "sc:Text",
               "source": {
                 "fileObject": {
-                  "@id": "hmdb-mappings-3/file_0"
+                  "@id": "hmdb-mapping-(metalinks-local-table)-3/file_0"
                 },
                 "extract": {
                   "column": "chebi_id"
                 }
-              }
+              },
+              "examples": [
+                "CHEBI:50599"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "publisher": [
+        {
+          "@type": "sc:Person",
+          "name": "Elias Farr",
+          "affiliation": "Heidelberg University Hospital",
+          "identifier": "https://orcid.org/0000-0002-4441-6513",
+          "url": "https://github.com/EliasFarr"
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "https://hmdb.ca/system/downloads/current/hmdb_metabolites.zip",
+        "creator": [
+          {
+            "@type": "sc:Organization",
+            "name": "Human Metabolome Database (HMDB)",
+            "url": "https://hmdb.ca"
+          }
+        ]
+      },
+      "prov:wasGeneratedBy": {
+        "@type": "prov:Activity",
+        "prov:label": "Extracted the HMDB accession, PubChem Compound ID, KEGG ID and ChEBI ID into four CSV columns; renamed the PubChem column to pubchem_id and prefixed nonblank ChEBI IDs with CHEBI:. All 217,920 rows remain in XML order. No other identifier-value changes were found. Compared HMDB ZIP SHA-256: 260ffcfa1e284de1390866aaaf5694b13a6dd68f7b77a6587669c6fffb59340b."
+      }
     }
   ],
   "granularity": "Primary"
