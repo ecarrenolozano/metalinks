@@ -1,0 +1,501 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dct": "http://purl.org/dc/terms/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "bsc": "https://bioschemas.org/profiles/Dataset/1.0-RELEASE/",
+    "componentType": "https://biocypher.org/registry/terms/componentType",
+    "granularity": "https://biocypher.org/registry/terms/granularity",
+    "@base": "cr_base_iri/"
+  },
+  "@type": "SoftwareSourceCode",
+  "componentType": "adapter",
+  "dct:conformsTo": "https://bioschemas.org/profiles/ComputationalTool/1.0-RELEASE/",
+  "@id": "cellinker-biocypher-adapter",
+  "name": "Cellinker BioCypher adapter",
+  "description": "BioCypher adapter integrating human Cellinker small-molecule–receptor interactions into MetaLinks. Maps PubChem CIDs to HMDB accessions using a local mapping table and emits edges to supplied UniProt accessions with PubMed references. Filters unmapped ligands and missing receptor symbols, removes duplicate rows and assigns activation to every edge.\n\nLicense:\n- MetaLinks software: GPL-3.0 per LICENSE; pyproject.toml declares MIT.\n- Cellinker data: CC BY-NC 4.0 reported by OmniPath; primary-source terms unverified.\n- HMDB data and metadata: CC BY-NC 4.0.\n- Software licenses do not replace data terms.",
+  "version": "0.1.0",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "codeRepository": "https://github.com/biocypher/metalinks",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Elias Farr",
+      "affiliation": "Heidelberg University Hospital",
+      "url": "https://github.com/EliasFarr",
+      "identifier": "https://orcid.org/0000-0002-4441-6513"
+    }
+  ],
+  "keywords": [
+    "BioCypher",
+    "Cellinker",
+    "MetaLinks",
+    "small molecules",
+    "ligand-receptor interactions",
+    "PubChem",
+    "HMDB",
+    "UniProt"
+  ],
+  "hasPart": [
+    {
+      "@type": "sc:Dataset",
+      "name": "Cellinker human small-molecule–receptor interactions (MetaLinks modified copy)",
+      "description": "Human small-molecule–receptor interaction table prepared from Cellinker: 346 records, 13 columns and 341 distinct LRIDs. Compared with the 341-row download, two complex-receptor rows become seven rows and LR08169 omits PMID 10582123. The preparation author and procedure are unknown. The version labels the first MetaLinks commit, not an official Cellinker release.\n\nLicense:\n- Cellinker website and TXT: no explicit data license found in the inspected sources.\n- OmniPath resource page: reports CC BY-NC 4.0 for Cellinker.\n- OmniPath Metabo June 2026 preprint, Table 1: lists Cellinker's license as unspecified.",
+      "conformsTo": "http://mlcommons.org/croissant/1.0",
+      "citeAs": "Zhang Y, Liu T, Wang J, Zou B, Li L, Yao L, Chen K, Ning L, Wu B, Zhao X, Wang D. Cellinker: a platform of ligand-receptor interactions for intercellular communication analysis. Bioinformatics. 2021 Jan 20:btab036. doi: 10.1093/bioinformatics/btab036. Epub ahead of print. PMID: 33471060; PMCID: PMC7929259.",
+      "datePublished": "2024-03-24T00:00:00Z",
+      "license": "License unspecified",
+      "url": "https://www.rna-society.org/cellinker/",
+      "version": "metalinks-529e63bdface",
+      "distribution": [
+        {
+          "@type": "cr:FileObject",
+          "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0",
+          "name": "human-sMOL.txt",
+          "contentSize": "45703",
+          "contentUrl": "https://raw.githubusercontent.com/biocypher/metalinks/529e63bdface008a6cbfc67dd2933f1f71d7966f/data/human-sMOL.txt",
+          "encodingFormat": "text/tab-separated-values",
+          "sha256": "76aa54c9d6c4d13db12900f34d41179b719d123f457f384bd685a7ca75a493d9"
+        }
+      ],
+      "recordSet": [
+        {
+          "@type": "cr:RecordSet",
+          "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1",
+          "name": "human-sMOL",
+          "description": "Records from human-sMOL.txt",
+          "field": [
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_0",
+              "name": "ligand_pubchem_sid",
+              "description": "Column 'ligand_pubchem_sid' from human-sMOL.txt",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "ligand_pubchem_sid"
+                }
+              },
+              "examples": [
+                "135651413"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_1",
+              "name": "ligand_pubchem_cid",
+              "description": "Column 'ligand_pubchem_cid' from human-sMOL.txt",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "ligand_pubchem_cid"
+                }
+              },
+              "examples": [
+                "5202"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_2",
+              "name": "ligand name",
+              "description": "Column 'ligand name' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "ligand name"
+                }
+              },
+              "examples": [
+                "5-hydroxytryptamine"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_3",
+              "name": "ligand_type",
+              "description": "Column 'ligand_type' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "ligand_type"
+                }
+              },
+              "examples": [
+                "Metabolite"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_4",
+              "name": "Receptor_id",
+              "description": "Column 'Receptor_id' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "Receptor_id"
+                }
+              },
+              "examples": [
+                "3350"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_5",
+              "name": "Receptor_symbol",
+              "description": "Column 'Receptor_symbol' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "Receptor_symbol"
+                }
+              },
+              "examples": [
+                "HTR1A"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_6",
+              "name": "Receptor_uniprot",
+              "description": "Column 'Receptor_uniprot' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "Receptor_uniprot"
+                }
+              },
+              "examples": [
+                "P08908"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_7",
+              "name": "Receptor_location",
+              "description": "Column 'Receptor_location' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "Receptor_location"
+                }
+              },
+              "examples": [
+                "Membrane"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_8",
+              "name": "Type",
+              "description": "Column 'Type' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "Type"
+                }
+              },
+              "examples": [
+                "sMOL-receptor interaction"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_9",
+              "name": "target_species",
+              "description": "Column 'target_species' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "target_species"
+                }
+              },
+              "examples": [
+                "Human"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_10",
+              "name": "pubmed_id",
+              "description": "Column 'pubmed_id' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "pubmed_id"
+                }
+              },
+              "examples": [
+                "1386736;9760039;10431754;9550290;9205951;15628665"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_11",
+              "name": "Other.DB",
+              "description": "Column 'Other.DB' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "Other.DB"
+                }
+              },
+              "examples": [
+                "IUPHAR"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/records_entry-1/field_12",
+              "name": "LRID",
+              "description": "Column 'LRID' from human-sMOL.txt",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellinker-human-small-molecule–receptor-interactions-(metalinks-modified-copy)-1/file_0"
+                },
+                "extract": {
+                  "column": "LRID"
+                }
+              },
+              "examples": [
+                "LR08151"
+              ]
+            }
+          ]
+        }
+      ],
+      "creator": [
+        {
+          "@type": "sc:Person",
+          "name": "Elias Farr",
+          "affiliation": "Heidelberg University Hospital",
+          "identifier": "https://orcid.org/0000-0002-4441-6513,",
+          "url": "https://github.com/EliasFarr"
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "https://www.rna-society.org/cellinker/download/human-sMOL.txt",
+        "creator": [
+          {
+            "@type": "sc:Organization",
+            "name": "Cellinker",
+            "url": "https://www.rna-society.org/cellinker/"
+          }
+        ]
+      },
+      "prov:wasGeneratedBy": {
+        "@type": "prov:Activity",
+        "prov:label": "Compared with the 341-row Cellinker download, split LR08171 into two receptor rows and LR08342 into five, preserving paired receptor symbols and UniProt accessions. Removed PMID 10582123 from LR08169. The other 338 rows match exactly. All 13 column names are unchanged. Historical procedure and modifier unknown."
+      }
+    },
+    {
+      "@type": "sc:Dataset",
+      "name": "HMDB mapping (MetaLinks local table)",
+      "description": "This CSV maps HMDB metabolite IDs to PubChem Compound, KEGG and ChEBI IDs. It comes from HMDB 5.0 All Metabolites XML. We compared all 217,920 rows with the downloaded XML: every ID matches, and the row order is unchanged. The CSV adds CHEBI: to ChEBI IDs. It keeps spaces found in 35 KEGG IDs in the XML. MetaLinks first added the CSV on 2023-03-22. Version 5.0-metalinks-37a0d2ddc585 is a tracking label combining HMDB 5.0 and that MetaLinks commit. The original export script is unknown.\n\nLicense:\n- HMDB data and metadata: CC BY-NC 4.0.\n- Commercial reuse requires HMDB permission and acknowledgment.",
+      "conformsTo": "http://mlcommons.org/croissant/1.0",
+      "citeAs": "Wishart DS, Guo A, Oler E, Wang F, Anjum A, Peters H, Dizon R, Sayeeda Z, Tian S, Lee BL, Berjanskii M, Mah R, Yamamoto M, Jovel J, Torres-Calzada C, Hiebert-Giesbrecht M, Lui VW, Varshavi D, Varshavi D, Allen D, Arndt D, Khetarpal N, Sivakumaran A, Harford K, Sanford S, Yee K, Cao X, Budinski Z, Liigand J, Zhang L, Zheng J, Mandal R, Karu N, Dambrova M, Schiöth HB, Greiner R, Gautam V. HMDB 5.0: the Human Metabolome Database for 2022. Nucleic Acids Res. 2022 Jan 7;50(D1):D622-D631. doi: 10.1093/nar/gkab1062. PMID: 34986597; PMCID: PMC8728138.",
+      "datePublished": "2023-03-22T00:00:00Z",
+      "license": "CC-BY-NC-4.0",
+      "url": "https://hmdb.ca/downloads",
+      "version": "5.0-metalinks-37a0d2ddc585",
+      "distribution": [
+        {
+          "@type": "cr:FileObject",
+          "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/file_0",
+          "name": "hmdb_mapping.csv",
+          "contentSize": "4320521",
+          "contentUrl": "https://raw.githubusercontent.com/biocypher/metalinks/37a0d2ddc585d01357b41f56b6a58558f7b2dff8/data/mapping_tables/hmdb_mapping.csv",
+          "encodingFormat": "text/csv",
+          "sha256": "c16756234fcbc24a8effe20296142502634839e1fa94208caeb791fd86ae0e83"
+        }
+      ],
+      "recordSet": [
+        {
+          "@type": "cr:RecordSet",
+          "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping",
+          "name": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping",
+          "description": "Records from hmdb_mapping.csv",
+          "field": [
+            {
+              "@type": "cr:Field",
+              "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping/pubchem_id",
+              "name": "pubchem_id",
+              "description": "PubChem Compound identifier associated with the HMDB metabolite, when available.",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileObject": {
+                  "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/file_0"
+                },
+                "extract": {
+                  "column": "pubchem_id"
+                }
+              },
+              "examples": [
+                "92105"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping/accession",
+              "name": "accession",
+              "description": "HMDB metabolite accession; unique across all 217,920 records.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/file_0"
+                },
+                "extract": {
+                  "column": "accession"
+                }
+              },
+              "examples": [
+                "HMDB0000001"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping/kegg_id",
+              "name": "kegg_id",
+              "description": "KEGG Compound identifier associated with the metabolite, when available. Some values contain source whitespace.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/file_0"
+                },
+                "extract": {
+                  "column": "kegg_id"
+                }
+              },
+              "examples": [
+                "C01152"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/hmdb_mapping/chebi_id",
+              "name": "chebi_id",
+              "description": "ChEBI identifier associated with the metabolite, when available, including the CHEBI: prefix.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "hmdb-mapping-(metalinks-local-table)-2/hmdb-mapping-(metalinks-local-table)-3/file_0"
+                },
+                "extract": {
+                  "column": "chebi_id"
+                }
+              },
+              "examples": [
+                "CHEBI:50599"
+              ]
+            }
+          ]
+        }
+      ],
+      "publisher": [
+        {
+          "@type": "sc:Person",
+          "name": "Elias Farr",
+          "affiliation": "Heidelberg University Hospital",
+          "identifier": "https://orcid.org/0000-0002-4441-6513",
+          "url": "https://github.com/EliasFarr"
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "https://hmdb.ca/system/downloads/current/hmdb_metabolites.zip",
+        "creator": [
+          {
+            "@type": "sc:Organization",
+            "name": "Human Metabolome Database (HMDB)",
+            "url": "https://hmdb.ca"
+          }
+        ]
+      },
+      "prov:wasGeneratedBy": {
+        "@type": "prov:Activity",
+        "prov:label": "Extracted the HMDB accession, PubChem Compound ID, KEGG ID and ChEBI ID into four CSV columns; renamed the PubChem column to pubchem_id and prefixed nonblank ChEBI IDs with CHEBI:. All 217,920 rows remain in XML order. No other identifier-value changes were found. Compared HMDB ZIP SHA-256: 260ffcfa1e284de1390866aaaf5694b13a6dd68f7b77a6587669c6fffb59340b."
+      }
+    }
+  ],
+  "granularity": "Primary"
+}
