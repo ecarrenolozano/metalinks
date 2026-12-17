@@ -1,0 +1,1040 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dct": "http://purl.org/dc/terms/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "bsc": "https://bioschemas.org/profiles/Dataset/1.0-RELEASE/",
+    "componentType": "https://biocypher.org/registry/terms/componentType",
+    "granularity": "https://biocypher.org/registry/terms/granularity",
+    "@base": "cr_base_iri/"
+  },
+  "@type": "SoftwareSourceCode",
+  "componentType": "adapter",
+  "dct:conformsTo": "https://bioschemas.org/profiles/ComputationalTool/1.0-RELEASE/",
+  "@id": "cellphonedb-biocypher-adapter",
+  "name": "CellPhoneDB BioCypher adapter",
+  "description": "BioCypher adapter integrating curated CellPhoneDB metabolite–receptor interactions into MetaLinks. Reads the novel_cellcell_interactions workbook sheet, uses supplied HMDB accessions, resolves receptor gene symbols through pypath and uses missing_symbols.csv as a fallback. Emits metabolite-to-protein edges with source references and assigns activation to every edge.\n\nLicense:\n- MetaLinks LICENSE: GPL-3.0; pyproject.toml declares MIT.\n- Workbook and fallback table: no explicit data license verified.\n- Runtime mapping data: applicable terms remain unverified.",
+  "version": "0.1.0",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "codeRepository": "https://github.com/biocypher/metalinks",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Elias Farr",
+      "affiliation": "Heidelberg University Hospital",
+      "url": "https://github.com/EliasFarr",
+      "identifier": "https://orcid.org/0000-0002-4441-6513"
+    }
+  ],
+  "keywords": [
+    "BioCypher",
+    "CellPhoneDB",
+    "MetaLinks",
+    "metabolite-receptor interactions",
+    "HMDB",
+    "UniProt",
+    "gene-symbol mapping"
+  ],
+  "hasPart": [
+    {
+      "@type": "sc:Dataset",
+      "name": "CellPhoneDB curated workbook — MetaLinks 2024 version",
+      "description": "Modified MetaLinks workbook containing 376 metabolite–receptor records, 187 complex records and 214 receptor–transcription-factor links across three sheets. The complex and receptor–TF sheets match Supplementary Table 11 of Garcia-Alonso et al. (2022). Another 147 interaction pairs and annotation fields match CellPhoneDB data v5.0.0. The workbook includes HMDB assignments, changed receptor names and additional curation. Its complete preparation history remains unresolved.\n\nLicense:\n- CellPhoneDB software: MIT; applicability to this workbook is unverified.\n- Exact MetaLinks workbook: no explicit data license verified.",
+      "conformsTo": "http://mlcommons.org/croissant/1.0",
+      "citeAs": "@article{GarciaAlonso2022GonadalDevelopment,\n  author = {Garcia-Alonso, Luz and\n            Lorenzi, Valentina and\n            Icoresi Mazzeo, Cecilia and\n            Alves-Lopes, João Pedro and\n            Roberts, Kenny and\n            Sancho-Serra, Carmen and\n            Engelbert, Justin and\n            Marečková, Magda and\n            Gruhn, Wolfram H. and\n            Botting, Rachel A. and\n            Li, Tong and\n            Crespo, Berta and\n            van Dongen, Stijn and\n            Kiselev, Vladimir Yu and\n            Prigmore, Elena and\n            Herbert, Mary and\n            Moffett, Ashley and\n            Chédotal, Alain and\n            Bayraktar, Omer Ali and\n            Surani, Azim and\n            Haniffa, Muzlifah and\n            Vento-Tormo, Roser},\n  title   = {Single-cell roadmap of human gonadal development},\n  journal = {Nature},\n  year    = {2022},\n  volume  = {607},\n  number  = {7919},\n  pages   = {540--547},\n  doi     = {10.1038/s41586-022-04918-4},\n  url     = {https://doi.org/10.1038/s41586-022-04918-4},\n  note    = {Specific material cited: Supplementary Table 11,\n             {CellPhoneDB} v4 database and {CellSign}}\n}",
+      "datePublished": "2024-03-31T00:00:00Z",
+      "license": "License unspecified",
+      "url": "https://www.cellphonedb.org/",
+      "version": "metalinks-d8ec00164264",
+      "distribution": [
+        {
+          "@type": "cr:FileObject",
+          "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0",
+          "name": "Cellphone_suptab4_curated.xlsx",
+          "contentSize": "229248",
+          "contentUrl": "https://raw.githubusercontent.com/biocypher/metalinks/d8ec00164264348e89d9b249d03378cd625a5875/data/CellphoneDB/Cellphone_suptab4_curated.xlsx",
+          "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "sha256": "9b7e26d05518c2f336acfb79a7db9647cd34bc7886345a65fd55150767e8dea0"
+        }
+      ],
+      "recordSet": [
+        {
+          "@type": "cr:RecordSet",
+          "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions",
+          "name": "novel_cellcell_interactions",
+          "description": "Sheet 'novel_cellcell_interactions' of Cellphone_suptab4_curated.xlsx (376 rows)",
+          "field": [
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/partner_a",
+              "name": "partner_a",
+              "description": "Column 'partner_a' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "12-oxo-Leukotriene B4_byPTGR1"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/partner_b",
+              "name": "partner_b",
+              "description": "Column 'partner_b' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "Q15722"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/Chebi_HMDB_name_a",
+              "name": "Chebi/HMDB_name_a",
+              "description": "Column 'Chebi/HMDB_name_a' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "HMDB0004234"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/protein_name_b",
+              "name": "protein_name_b",
+              "description": "Column 'protein_name_b' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "LTB4R_HUMAN"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/annotation_strategy",
+              "name": "annotation_strategy",
+              "description": "Column 'annotation_strategy' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "curated"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/source",
+              "name": "source",
+              "description": "Column 'source' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "HMRbase;uniprot;reactome"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/is_ppi",
+              "name": "is_ppi",
+              "description": "Column 'is_ppi' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "False"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/curator",
+              "name": "curator",
+              "description": "Column 'curator' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "LGarciaAlonso"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/column_9",
+              "name": "column_9",
+              "description": "Column 'column_9' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "attention!!! more THRAn one protein per metbaolite"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/column_10",
+              "name": "column_10",
+              "description": "Column 'column_10' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "NT5E+SLC29A1-ADORA1"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/column_11",
+              "name": "column_11",
+              "description": "Column 'column_11' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "Signaling by Adenosine"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_cellcell_interactions/column_12",
+              "name": "column_12",
+              "description": "Column 'column_12' of sheet 'novel_cellcell_interactions' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "Ligand-Receptor"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "cr:RecordSet",
+          "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes",
+          "name": "novel_complexes",
+          "description": "Sheet 'novel_complexes' of Cellphone_suptab4_curated.xlsx (187 rows)",
+          "field": [
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/complex_name",
+              "name": "complex_name",
+              "description": "Column 'complex_name' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "12oxoLeukotrieneB4_byPTGR1"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/uniprot_1",
+              "name": "uniprot_1",
+              "description": "Column 'uniprot_1' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "Q14914"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/uniprot_2",
+              "name": "uniprot_2",
+              "description": "Column 'uniprot_2' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "Q16873"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/uniprot_3",
+              "name": "uniprot_3",
+              "description": "Column 'uniprot_3' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "P20292"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/uniprot_4",
+              "name": "uniprot_4",
+              "description": "Column 'uniprot_4' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "P49768"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/transmembrane",
+              "name": "transmembrane",
+              "description": "Column 'transmembrane' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "False"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/peripheral",
+              "name": "peripheral",
+              "description": "Column 'peripheral' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "False"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/secreted",
+              "name": "secreted",
+              "description": "Column 'secreted' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "True"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/secreted_desc",
+              "name": "secreted_desc",
+              "description": "Column 'secreted_desc' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "CHEBI:27814"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/secreted_highlight",
+              "name": "secreted_highlight",
+              "description": "Column 'secreted_highlight' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "True"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/receptor",
+              "name": "receptor",
+              "description": "Column 'receptor' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "False"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/receptor_desc",
+              "name": "receptor_desc",
+              "description": "Column 'receptor_desc' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "TGFBeta_receptor_add"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/integrin",
+              "name": "integrin",
+              "description": "Column 'integrin' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "False"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/other",
+              "name": "other",
+              "description": "Column 'other' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "True"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/other_desc",
+              "name": "other_desc",
+              "description": "Column 'other_desc' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "biosynthesis_enzyme"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/pdb_id",
+              "name": "pdb_id",
+              "description": "Column 'pdb_id' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "3ml4"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/pdb_structure",
+              "name": "pdb_structure",
+              "description": "Column 'pdb_structure' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Boolean",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "False"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/stoichiometry",
+              "name": "stoichiometry",
+              "description": "Column 'stoichiometry' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "DOK7;DOK7;MUSK;MUSK"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/comments_complex",
+              "name": "comments_complex",
+              "description": "Column 'comments_complex' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "uniprot;PMID:10896656;PMID:11360992"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/reactome_reaction",
+              "name": "reactome_reaction",
+              "description": "Column 'reactome_reaction' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "R-HSA-2161567"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/reactome_complex",
+              "name": "reactome_complex",
+              "description": "Column 'reactome_complex' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "R-HSA-426032"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/complexPortal_complex",
+              "name": "complexPortal_complex",
+              "description": "Column 'complexPortal_complex' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "CPX_2176"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/rhea_reaction",
+              "name": "rhea_reaction",
+              "description": "Column 'rhea_reaction' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "RHEA:50609"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_novel_complexes/curator",
+              "name": "curator",
+              "description": "Column 'curator' of sheet 'novel_complexes' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "LGarciaAlonso"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "cr:RecordSet",
+          "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_CellSign_receptor_TF_links",
+          "name": "CellSign_receptor_TF_links",
+          "description": "Sheet 'CellSign_receptor_TF_links' of Cellphone_suptab4_curated.xlsx (214 rows)",
+          "field": [
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_CellSign_receptor_TF_links/partner_a",
+              "name": "partner_a",
+              "description": "Column 'partner_a' of sheet 'CellSign_receptor_TF_links' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "ACVL1_ACVR2A"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_CellSign_receptor_TF_links/protein_name_a",
+              "name": "protein_name_a",
+              "description": "Column 'protein_name_a' of sheet 'CellSign_receptor_TF_links' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "AGTR1_HUMAN"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_CellSign_receptor_TF_links/receptor_symbol_a",
+              "name": "receptor_symbol_a",
+              "description": "Column 'receptor_symbol_a' of sheet 'CellSign_receptor_TF_links' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "ACVL1_ACVR2A"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_CellSign_receptor_TF_links/partner_b",
+              "name": "partner_b",
+              "description": "Column 'partner_b' of sheet 'CellSign_receptor_TF_links' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "P19838"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_CellSign_receptor_TF_links/protein_name_b",
+              "name": "protein_name_b",
+              "description": "Column 'protein_name_b' of sheet 'CellSign_receptor_TF_links' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "NFKB1_HUMAN"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_CellSign_receptor_TF_links/TF_symbol_a",
+              "name": "TF_symbol_a",
+              "description": "Column 'TF_symbol_a' of sheet 'CellSign_receptor_TF_links' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "SMAD1"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_CellSign_receptor_TF_links/Effect",
+              "name": "Effect",
+              "description": "Column 'Effect' of sheet 'CellSign_receptor_TF_links' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "cr:Int64",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "1"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/Cellphone_suptab4_curated_CellSign_receptor_TF_links/Source",
+              "name": "Source",
+              "description": "Column 'Source' of sheet 'CellSign_receptor_TF_links' in Cellphone_suptab4_curated.xlsx",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+                }
+              },
+              "examples": [
+                "Uniprot;PMID:25136781"
+              ]
+            }
+          ]
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "sc:CreativeWork",
+          "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0/worksheet_0",
+          "name": "novel_cellcell_interactions",
+          "position": 1,
+          "isPartOf": {
+            "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+          },
+          "description": "Worksheet; visible; table. Header row 1. Generated names for blank headers: column 9 → column_9; column 10 → column_10; column 11 → column_11; column 12 → column_12. Interpretation confirmed by the user."
+        },
+        {
+          "@type": "sc:CreativeWork",
+          "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0/worksheet_1",
+          "name": "novel_complexes",
+          "position": 2,
+          "isPartOf": {
+            "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+          },
+          "description": "Worksheet; visible; table. Header row 1."
+        },
+        {
+          "@type": "sc:CreativeWork",
+          "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0/worksheet_2",
+          "name": "CellSign_receptor_TF_links",
+          "position": 3,
+          "isPartOf": {
+            "@id": "cellphonedb-curated-workbook-—-metalinks-2024-version-1/file_0"
+          },
+          "description": "Worksheet; visible; table. Header row 1."
+        }
+      ],
+      "creator": [
+        {
+          "@type": "sc:Person",
+          "name": "Elias Farr",
+          "affiliation": "Heidelberg University Hospital",
+          "identifier": "https://orcid.org/0000-0002-4441-6513",
+          "url": "https://github.com/EliasFarr"
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-022-04918-4/MediaObjects/41586_2022_4918_MOESM3_ESM.zip",
+        "creator": [
+          {
+            "@type": "sc:Person",
+            "name": "Luz Garcia-Alonso",
+            "affiliation": "Wellcome Sanger Institute"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Valentina Lorenzi",
+            "affiliation": "Wellcome Sanger Institute",
+            "identifier": "https://orcid.org/0000-0002-3111-4006"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Cecilia Icoresi Mazzeo",
+            "affiliation": "Wellcome Sanger Institute"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "João Pedro Alves-Lopes",
+            "affiliation": "University of Cambridge"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Kenny Roberts",
+            "affiliation": "Wellcome Sanger Institute",
+            "identifier": "https://orcid.org/0000-0001-6155-0821"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Carmen Sancho-Serra",
+            "affiliation": "Wellcome Sanger Institute"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Justin Engelbert",
+            "affiliation": "Newcastle University"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Magda Marečková",
+            "affiliation": "Wellcome Sanger Institute, University of Oxford",
+            "identifier": "https://orcid.org/0000-0002-4897-5013"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Wolfram H. Gruhn",
+            "affiliation": "University of Cambridge",
+            "identifier": "https://orcid.org/0000-0001-6072-1916"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Rachel A. Botting",
+            "affiliation": "Newcastle University",
+            "identifier": "https://orcid.org/0000-0001-9595-4605"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Tong Li",
+            "affiliation": "Wellcome Sanger Institute",
+            "identifier": "https://orcid.org/0000-0002-8240-4476"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Berta Crespo",
+            "affiliation": "University College London",
+            "identifier": "https://orcid.org/0000-0003-0006-009X"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Stijn van Dongen",
+            "affiliation": "Wellcome Sanger Institute"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Vladimir Yu Kiselev",
+            "affiliation": "Wellcome Sanger Institute"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Elena Prigmore",
+            "affiliation": "Wellcome Sanger Institute",
+            "identifier": "https://orcid.org/0000-0001-8870-0316"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Mary Herbert",
+            "affiliation": "Newcastle University"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Ashley Moffett",
+            "affiliation": "University of Cambridge",
+            "identifier": "https://orcid.org/0000-0002-8388-9073"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Alain Chédotal",
+            "affiliation": "Sorbonne Université, INSERM, CNRS, Institut de la Vision",
+            "identifier": "https://orcid.org/0000-0001-7577-3794"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Omer Ali Bayraktar",
+            "affiliation": "Wellcome Sanger Institute",
+            "identifier": "https://orcid.org/0000-0001-6055-277X"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Azim Surani",
+            "affiliation": "University of Cambridge"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Muzlifah Haniffa",
+            "affiliation": "Wellcome Sanger Institute, Newcastle University"
+          },
+          {
+            "@type": "sc:Person",
+            "name": "Roser Vento-Tormo",
+            "affiliation": "Wellcome Sanger Institute",
+            "identifier": "https://orcid.org/0000-0002-9870-8474"
+          }
+        ]
+      },
+      "prov:wasGeneratedBy": {
+        "@type": "prov:Activity",
+        "prov:label": "Comparisons with identified upstream resources show selected and combined interaction records, HMDB assignments, changes to receptor protein names and additional annotations. The complex and receptor–TF sheets retain the 2022 supplementary workbook’s cached values. The workbook also includes 147 interaction pairs and annotation fields matching CellPhoneDB data v5.0.0. The complete preparation sequence remains unverified."
+      }
+    },
+    {
+      "@type": "sc:Dataset",
+      "name": "Fallback gene-symbol-to-UniProt mappings",
+      "description": "Fallback gene-symbol-to-UniProt lookup table used by the NeuronChat and CellPhoneDB adapters when automatic mapping returns no result. Contains 209 records and 171 distinct symbols, including 35 exact duplicate records, three symbols with conflicting accessions and two accessions with leading spaces. Adapter dictionaries retain the last row for each symbol. Version and date identify the Git revision and public commit date. Elias Farr authored curation changes to this checked-in version. Original sources of the individual mappings remain undocumented.\n\nLicense:\n- Mapping table: no explicit data license verified.\n- MetaLinks software licenses do not establish this table’s data terms.",
+      "conformsTo": "http://mlcommons.org/croissant/1.0",
+      "datePublished": "2024-04-15T00:00:00Z",
+      "license": "License unspecified",
+      "url": "https://github.com/biocypher/metalinks/tree/a34441e14e118bd6de95795481478cef6c902461/data/mapping_tables",
+      "version": "a34441e14e118bd6de95795481478cef6c902461",
+      "distribution": [
+        {
+          "@type": "cr:FileObject",
+          "@id": "fallback-gene-symbol-to-uniprot-mappings-2/fallback-gene-symbol-to-uniprot-mappings-3/file_0",
+          "name": "missing_symbols.csv",
+          "contentSize": "2753",
+          "contentUrl": "https://raw.githubusercontent.com/biocypher/metalinks/a34441e14e118bd6de95795481478cef6c902461/data/mapping_tables/missing_symbols.csv",
+          "encodingFormat": "text/csv",
+          "sha256": "a5a05d6e272a8c65f2f4c9d7ad6f33ab9a0d186ee47fef0367acadd2c3ff49a9"
+        }
+      ],
+      "recordSet": [
+        {
+          "@type": "cr:RecordSet",
+          "@id": "fallback-gene-symbol-to-uniprot-mappings-2/fallback-gene-symbol-to-uniprot-mappings-3/missing_symbols",
+          "name": "gene-symbol-uniprot-mappings",
+          "description": "209 source records. Preserve duplicates and whitespace; repeated symbols may map to conflicting accessions. Adapters keep the last row per symbol.",
+          "field": [
+            {
+              "@type": "cr:Field",
+              "@id": "fallback-gene-symbol-to-uniprot-mappings-2/fallback-gene-symbol-to-uniprot-mappings-3/missing_symbols/symbol",
+              "name": "symbol",
+              "description": "Gene-symbol lookup key used when automatic mapping returns no result; some symbols occur more than once.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "fallback-gene-symbol-to-uniprot-mappings-2/fallback-gene-symbol-to-uniprot-mappings-3/file_0"
+                },
+                "extract": {
+                  "column": "symbol"
+                }
+              },
+              "examples": [
+                "CHRNA1"
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "fallback-gene-symbol-to-uniprot-mappings-2/fallback-gene-symbol-to-uniprot-mappings-3/missing_symbols/uniprot",
+              "name": "uniprot",
+              "description": "Fallback UniProt accession as supplied. Preserve leading spaces; repeated symbols may have conflicting accessions.",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "fallback-gene-symbol-to-uniprot-mappings-2/fallback-gene-symbol-to-uniprot-mappings-3/file_0"
+                },
+                "extract": {
+                  "column": "uniprot"
+                }
+              },
+              "examples": [
+                "P02708"
+              ]
+            }
+          ]
+        }
+      ],
+      "creator": [
+        {
+          "@type": "sc:Person",
+          "name": "Elias Farr",
+          "affiliation": "University Hospital Heidelberg",
+          "identifier": "https://orcid.org/0000-0002-4441-6513",
+          "url": "https://github.com/EliasFarr"
+        }
+      ]
+    }
+  ],
+  "granularity": "Primary"
+}
